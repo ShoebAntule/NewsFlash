@@ -1,0 +1,9 @@
+@'
+.env
+myvenv/
+venv/
+**/__pycache__/
+embedding_cache.sqlite
+resultsgen.json
+flashcards.json
+'@ | Out-File -Encoding utf8 .gitignore
