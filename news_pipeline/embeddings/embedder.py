@@ -3,7 +3,16 @@ from sentence_transformers import SentenceTransformer
 from config import EMBED_MODEL_NAME
 from .cache import get_embedding, save_embedding
 
-model = SentenceTransformer(EMBED_MODEL_NAME)
+model = None
+
+def get_model():
+    global model
+    if model is None:
+        try:
+            model = SentenceTransformer(EMBED_MODEL_NAME)
+        except Exception as e:
+            raise RuntimeError(f"Failed to load embedding model '{EMBED_MODEL_NAME}': {e}")
+    return model
 
 def make_hash(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -39,7 +48,7 @@ def embed_articles(articles, batch_size=16):
             idxs.append(i)
 
     if texts:
-        vectors = model.encode(texts, batch_size=batch_size, convert_to_numpy=True)
+        vectors = get_model().encode(texts, batch_size=batch_size, convert_to_numpy=True)
         for article_i, vec in zip(idxs, vectors):
             articles[article_i]["embedding"] = vec
             save_embedding(articles[article_i]["_hash"], vec)

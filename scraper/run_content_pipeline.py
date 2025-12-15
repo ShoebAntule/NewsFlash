@@ -7,7 +7,7 @@ from tqdm import tqdm  # Progress bar library
 # Import your existing scraper function
 # Since this script is in the same folder as mainscraper.py, we can import directly
 try:
-    from mainscraper import scrape_news_standardized
+    from .mainscraper import scrape_news_standardized
 except ImportError:
     print("Error: Could not find mainscraper.py. Make sure it is in the same folder as this script.")
     exit()
